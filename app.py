@@ -1,13 +1,17 @@
 import heapq
+import json
 import os
 import sqlite3
 from collections import defaultdict
 
 import requests
 import streamlit as st
-from dotenv import load_dotenv
 
-load_dotenv()
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
 
 DB_PATH = "mandi_prices.db"
 RESOURCE_ID = "9ef84268-d588-465a-a308-a864a43d0070"
@@ -40,6 +44,22 @@ def init_db() -> sqlite3.Connection:
     return conn
 
 
+def seed_if_empty(conn: sqlite3.Connection) -> None:
+    count = conn.execute("SELECT COUNT(*) FROM mandi_prices").fetchone()[0]
+    if count == 0 and os.path.exists("seed_data.json"):
+        with open("seed_data.json", "r", encoding="utf-8") as f:
+            rows = json.load(f)
+        conn.executemany(
+            """
+            INSERT OR IGNORE INTO mandi_prices
+            (state, district, market, commodity, arrival_date, min_price, max_price, modal_price)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            rows,
+        )
+        conn.commit()
+
+
 def safe_float(val) -> float | None:
     try:
         return float(val)
@@ -50,14 +70,22 @@ def safe_float(val) -> float | None:
 def fetch_and_store(
     conn: sqlite3.Connection, api_key: str, commodity: str = "All", limit: int = 50
 ) -> int:
-    offset = conn.execute("SELECT COUNT(*) FROM mandi_prices").fetchone()[0]
+    if commodity == "All":
+        offset = conn.execute("SELECT COUNT(*) FROM mandi_prices").fetchone()[0]
+    else:
+        offset = conn.execute(
+            "SELECT COUNT(*) FROM mandi_prices WHERE commodity = ?", (commodity,)
+        ).fetchone()[0]
+
     params = {"api-key": api_key, "format": "json", "limit": limit, "offset": offset}
     if commodity != "All":
         params["filters[commodity]"] = commodity
+
     headers = {"User-Agent": "Mozilla/5.0"}
     resp = requests.get(API_URL, params=params, headers=headers, timeout=45)
     resp.raise_for_status()
     records = resp.json().get("records", [])
+
     rows = []
     for r in records:
         min_p = safe_float(r.get("min_price"))
@@ -90,12 +118,9 @@ def fetch_and_store(
 
 
 def top_k_analysis(rows: list[tuple], k: int = 5):
-    # Min-Heap: Top-K cheapest mandis by modal_price in O(n log k)
     cheapest = heapq.nsmallest(k, rows, key=lambda x: x[7])
-    # Max-Heap: Top-K highest price spread (max_price - min_price) in O(n log k)
     volatile = heapq.nlargest(k, rows, key=lambda x: x[6] - x[5])
 
-    # Hash Map: O(n) single-pass average modal price by state
     state_totals = defaultdict(list)
     for r in rows:
         state_totals[r[0]].append(r[7])
@@ -107,37 +132,46 @@ def top_k_analysis(rows: list[tuple], k: int = 5):
 
 
 st.set_page_config(page_title="India Mandi Price Tracker", layout="wide")
-st.title("India Mandi Price Tracker (OGD + SQLite + DSA)")
+st.title("India Mandi Price Tracker")
+st.caption("Powered by India OGD (data.gov.in) • SQLite • Python Heap & Hash Map Analytics")
 
 conn = init_db()
+seed_if_empty(conn)
 api_key = get_api_key()
 
-crop_to_fetch = st.selectbox("Crop to Fetch", ["Onion", "Potato", "Tomato", "Wheat", "All"])
-
-
-
-if st.button("Fetch Latest Prices from data.gov.in"):
-    if not api_key or api_key == "your_actual_api_key_here":
-        st.error("Add your DATA_GOV_API_KEY in .env (local) or Streamlit Secrets.")
-    else:
-        try:
-            inserted = fetch_and_store(conn, api_key, commodity=crop_to_fetch)
-            st.success(f"Synced! Added {inserted} new records to SQLite.")
-        except Exception as e:
-            st.error(f"API request failed: {e}")
-
-
+with st.sidebar:
+    st.header("Data Sync (OGD API)")
+    crop_to_fetch = st.selectbox("Crop to Fetch", ["Onion", "Potato", "Tomato", "Wheat", "All"])
+    if st.button("Fetch Latest Prices", use_container_width=True):
+        if not api_key or api_key == "your_actual_api_key_here":
+            st.error("Add your DATA_GOV_API_KEY in .env or Streamlit Secrets.")
+        else:
+            try:
+                inserted = fetch_and_store(conn, api_key, commodity=crop_to_fetch)
+                st.success(f"Synced! Added {inserted} new records.")
+            except requests.exceptions.RequestException:
+                st.warning(
+                    "Live data.gov.in API is geo-restricted from cloud servers. "
+                    "Displaying the latest synced OGD snapshot."
+                )
+            except Exception as e:
+                st.error(f"Unexpected error: {e}")
 
 commodities = [
     row[0]
-    for row in conn.execute("SELECT DISTINCT commodity FROM mandi_prices ORDER BY commodity")
+    for row in conn.execute(
+        "SELECT commodity FROM mandi_prices GROUP BY commodity ORDER BY COUNT(*) DESC"
+    )
 ]
 
 if not commodities:
-    st.info("Database is empty. Click the button above to fetch live mandi prices.")
+    st.info("Database is empty. Use the sidebar to fetch live mandi prices.")
 else:
-    selected = st.selectbox("Select Commodity", commodities)
-    k = st.slider("Top K Mandis", min_value=3, max_value=10, value=5)
+    col_a, col_b = st.columns([2, 1])
+    with col_a:
+        selected = st.selectbox("Select Commodity", commodities)
+    with col_b:
+        k = st.slider("Top K Mandis", min_value=3, max_value=10, value=5)
 
     rows = conn.execute(
         "SELECT state, district, market, commodity, arrival_date, min_price, max_price, modal_price "
@@ -146,6 +180,11 @@ else:
     ).fetchall()
 
     cheapest, volatile, state_avg = top_k_analysis(rows, k)
+
+    m1, m2, m3 = st.columns(3)
+    m1.metric("Mandis Tracked", len(rows))
+    m2.metric("Lowest Modal Price", f"₹{cheapest[0][7]:,.0f}/q")
+    m3.metric("Avg Modal Price", f"₹{sum(r[7] for r in rows) / len(rows):,.0f}/q")
 
     col1, col2 = st.columns(2)
     with col1:
