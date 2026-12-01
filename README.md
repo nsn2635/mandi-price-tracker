@@ -14,7 +14,7 @@ A live agricultural market analytics dashboard built with **Python**, **SQLite**
 
 ## Run Locally
 ```bash
-git clone [https://github.com/nsn2635/mandi-price-tracker.git](https://github.com/nsn2635/mandi-price-tracker.git)
+git clone https://github.com/nsn2635/mandi-price-tracker.git
 cd mandi-price-tracker
 python -m venv venv
 .\venv\Scripts\Activate.ps1
