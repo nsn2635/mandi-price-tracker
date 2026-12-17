@@ -4,7 +4,7 @@ $ErrorActionPreference = "Stop"
 Set-Location -Path $PSScriptRoot
 
 Write-Host "Fetching the latest OGD mandi prices..."
-& py -3 fetch_mandi.py
+& python fetch_mandi.py
 if ($LASTEXITCODE -ne 0) {
     throw "The Python fetch failed (exit code $LASTEXITCODE)."
 }
