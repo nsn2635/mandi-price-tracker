@@ -16,6 +16,10 @@ except ImportError:
 DB_PATH = "mandi_prices.db"
 RESOURCE_ID = "9ef84268-d588-465a-a308-a864a43d0070"
 API_URL = f"https://api.data.gov.in/resource/{RESOURCE_ID}"
+SNAPSHOT_URL = (
+    "https://raw.githubusercontent.com/nsn2635/mandi-price-tracker/main/"
+    "latest_snapshot.json"
+)
 
 
 def get_api_key() -> str:
@@ -58,6 +62,53 @@ def seed_if_empty(conn: sqlite3.Connection) -> None:
             rows,
         )
         conn.commit()
+
+
+@st.cache_data(ttl=1800, show_spinner=False)
+def load_latest_snapshot() -> dict | None:
+    """Read the latest snapshot published by the India-based laptop fetcher."""
+    try:
+        response = requests.get(SNAPSHOT_URL, timeout=20)
+        response.raise_for_status()
+        payload = response.json()
+        if isinstance(payload, dict) and isinstance(payload.get("records"), list):
+            return payload
+    except (requests.RequestException, ValueError):
+        pass
+    return None
+
+
+def sync_snapshot(conn: sqlite3.Connection, payload: dict) -> int:
+    """Import snapshot rows and refresh prices for records already in SQLite."""
+    rows = []
+    for r in payload.get("records", []):
+        if not isinstance(r, (list, tuple)) or len(r) != 8:
+            continue
+        try:
+            min_p, max_p, modal_p = (float(r[5]), float(r[6]), float(r[7]))
+        except (TypeError, ValueError):
+            continue
+        rows.append((
+            r[0] or "Unknown", r[1] or "Unknown", r[2] or "Unknown",
+            r[3] or "Unknown", r[4] or "", min_p, max_p, modal_p,
+        ))
+
+    conn.executemany(
+        """
+        INSERT INTO mandi_prices
+        (state, district, market, commodity, arrival_date, min_price, max_price, modal_price)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(market, commodity, arrival_date) DO UPDATE SET
+            state = excluded.state,
+            district = excluded.district,
+            min_price = excluded.min_price,
+            max_price = excluded.max_price,
+            modal_price = excluded.modal_price
+        """,
+        rows,
+    )
+    conn.commit()
+    return len(rows)
 
 
 def safe_float(val) -> float | None:
@@ -137,10 +188,20 @@ st.caption("Powered by India OGD (data.gov.in) • SQLite • Python Heap & Hash
 
 conn = init_db()
 seed_if_empty(conn)
+snapshot = load_latest_snapshot()
+snapshot_count = sync_snapshot(conn, snapshot) if snapshot else 0
 api_key = get_api_key()
 
 with st.sidebar:
     st.header("Data Sync (OGD API)")
+    if snapshot:
+        st.caption(
+            f"Latest laptop snapshot: {snapshot.get('fetched_at', 'timestamp unavailable')} "
+            f"• {snapshot_count} records loaded"
+        )
+    else:
+        st.caption("Using bundled seed data until the laptop publishes its first snapshot.")
+
     crop_to_fetch = st.selectbox("Crop to Fetch", ["Onion", "Potato", "Tomato", "Wheat", "All"])
     if st.button("Fetch Latest Prices", use_container_width=True):
         if not api_key or api_key == "your_actual_api_key_here":
@@ -152,7 +213,7 @@ with st.sidebar:
             except requests.exceptions.RequestException:
                 st.warning(
                     "Live data.gov.in API is geo-restricted from cloud servers. "
-                    "Displaying the latest synced OGD snapshot."
+                    "Displaying the latest laptop-synced snapshot instead."
                 )
             except Exception as e:
                 st.error(f"Unexpected error: {e}")
