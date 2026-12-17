@@ -1,0 +1,536 @@
+{
+  "fetched_at": "2026-12-17T07:27:03.039492+05:30",
+  "record_count": 53,
+  "records": [
+    [
+      "Andhra Pradesh",
+      "Palnadu",
+      "Rompicherla APMC",
+      "Maize",
+      "17/12/2026",
+      2400.0,
+      2500.0,
+      2500.0
+    ],
+    [
+      "Punjab",
+      "Amritsar",
+      "Rayya APMC",
+      "Brinjal",
+      "17/12/2026",
+      1210.0,
+      1210.0,
+      1210.0
+    ],
+    [
+      "Andhra Pradesh",
+      "Sri Sathya Sai",
+      "Gorantla  APMC",
+      "Maize",
+      "17/12/2026",
+      2100.0,
+      2400.0,
+      2300.0
+    ],
+    [
+      "Punjab",
+      "Amritsar",
+      "Rayya APMC",
+      "Cauliflower",
+      "17/12/2026",
+      2750.0,
+      2750.0,
+      2750.0
+    ],
+    [
+      "Punjab",
+      "Moga",
+      "Nihal Singh Wala APMC",
+      "Peas Wet",
+      "17/12/2026",
+      2000.0,
+      2000.0,
+      2000.0
+    ],
+    [
+      "Andhra Pradesh",
+      "Polavaram",
+      "Rampachodvaram APMC",
+      "Paddy(Fine/Superfine/Grade A)",
+      "17/12/2026",
+      2421.0,
+      2461.0,
+      2441.0
+    ],
+    [
+      "Punjab",
+      "Amritsar",
+      "Rayya APMC",
+      "Onion",
+      "17/12/2026",
+      4000.0,
+      4000.0,
+      4000.0
+    ],
+    [
+      "Telangana",
+      "Bhadradri Kothagudem",
+      "Bhadrachalam APMC",
+      "Paddy(Fine/Superfine/Grade A)",
+      "17/12/2026",
+      3500.0,
+      3500.0,
+      3500.0
+    ],
+    [
+      "Punjab",
+      "Amritsar",
+      "Rayya APMC",
+      "Tomato",
+      "17/12/2026",
+      635.0,
+      635.0,
+      635.0
+    ],
+    [
+      "Punjab",
+      "Moga",
+      "Nihal Singh Wala APMC",
+      "Cauliflower",
+      "17/12/2026",
+      600.0,
+      600.0,
+      600.0
+    ],
+    [
+      "Punjab",
+      "Moga",
+      "Nihal Singh Wala APMC",
+      "Brinjal",
+      "17/12/2026",
+      1000.0,
+      1000.0,
+      1000.0
+    ],
+    [
+      "Odisha",
+      "Angul",
+      "Angul(Atthamallick) APMC",
+      "Tomato",
+      "17/12/2026",
+      2500.0,
+      3500.0,
+      3000.0
+    ],
+    [
+      "Odisha",
+      "Angul",
+      "Angul(Atthamallick) APMC",
+      "Brinjal",
+      "17/12/2026",
+      2500.0,
+      4000.0,
+      3200.0
+    ],
+    [
+      "Andhra Pradesh",
+      "Alluri Sitharama Raju",
+      "Chintapally APMC",
+      "Turmeric",
+      "17/12/2026",
+      14200.0,
+      14440.0,
+      14300.0
+    ],
+    [
+      "Telangana",
+      "Siddipet",
+      "Vantamamidi APMC",
+      "Field Pea",
+      "17/12/2026",
+      2500.0,
+      3000.0,
+      2750.0
+    ],
+    [
+      "Telangana",
+      "Siddipet",
+      "Vantamamidi APMC",
+      "Brinjal",
+      "17/12/2026",
+      1200.0,
+      2000.0,
+      1600.0
+    ],
+    [
+      "Telangana",
+      "Siddipet",
+      "Vantamamidi APMC",
+      "Potato",
+      "17/12/2026",
+      800.0,
+      1200.0,
+      1000.0
+    ],
+    [
+      "Telangana",
+      "Bhadradri Kothagudem",
+      "Bhadrachalam APMC",
+      "Paddy(Fine/Superfine/Grade A)",
+      "17/12/2026",
+      3000.0,
+      3000.0,
+      3000.0
+    ],
+    [
+      "Telangana",
+      "Bhadradri Kothagudem",
+      "Bhadrachalam APMC",
+      "Cotton",
+      "17/12/2026",
+      9200.0,
+      9200.0,
+      9200.0
+    ],
+    [
+      "Andhra Pradesh",
+      "Prakasam",
+      "Darsi APMC",
+      "Cotton",
+      "17/12/2026",
+      9000.0,
+      9200.0,
+      9200.0
+    ],
+    [
+      "Keralam",
+      "Thiruvananthapuram",
+      "Vamanapuram Market",
+      "Cabbage",
+      "17/12/2026",
+      3000.0,
+      3500.0,
+      3500.0
+    ],
+    [
+      "Odisha",
+      "Angul",
+      "Pallahara APMC",
+      "Potato",
+      "17/12/2026",
+      1800.0,
+      2200.0,
+      2000.0
+    ],
+    [
+      "Andhra Pradesh",
+      "Anakapally",
+      "Payakaraopeta APMC",
+      "Cashewnuts",
+      "17/12/2026",
+      12500.0,
+      12500.0,
+      12500.0
+    ],
+    [
+      "Andhra Pradesh",
+      "Palnadu",
+      "Ipur APMC",
+      "Paddy(Common)",
+      "17/12/2026",
+      2650.0,
+      2850.0,
+      2750.0
+    ],
+    [
+      "Andhra Pradesh",
+      "Ananthapuramu",
+      "Singanamala APMC",
+      "Groundnut",
+      "17/12/2026",
+      8000.0,
+      10000.0,
+      9000.0
+    ],
+    [
+      "Odisha",
+      "Malkangiri",
+      "Malkangiri(Korakunda) APMC",
+      "Bottle gourd",
+      "17/12/2026",
+      2222.0,
+      2222.0,
+      2222.0
+    ],
+    [
+      "Odisha",
+      "Malkangiri",
+      "Malkangiri(Korakunda) APMC",
+      "Bhindi(Ladies Finger)",
+      "17/12/2026",
+      3400.0,
+      3400.0,
+      3400.0
+    ],
+    [
+      "Telangana",
+      "Siddipet",
+      "Vantamamidi APMC",
+      "Bhindi(Ladies Finger)",
+      "17/12/2026",
+      2500.0,
+      3500.0,
+      3000.0
+    ],
+    [
+      "Telangana",
+      "Siddipet",
+      "Vantamamidi APMC",
+      "Tomato",
+      "17/12/2026",
+      800.0,
+      800.0,
+      800.0
+    ],
+    [
+      "Andhra Pradesh",
+      "Palnadu",
+      "Rompicherla APMC",
+      "Paddy(Common)",
+      "17/12/2026",
+      2400.0,
+      2500.0,
+      2500.0
+    ],
+    [
+      "Punjab",
+      "Amritsar",
+      "Rayya APMC",
+      "Bhindi(Ladies Finger)",
+      "17/12/2026",
+      598.0,
+      598.0,
+      598.0
+    ],
+    [
+      "Punjab",
+      "Moga",
+      "Nihal Singh Wala APMC",
+      "Green Chilli",
+      "17/12/2026",
+      3000.0,
+      3000.0,
+      3000.0
+    ],
+    [
+      "Punjab",
+      "Moga",
+      "Nihal Singh Wala APMC",
+      "Cabbage",
+      "17/12/2026",
+      1200.0,
+      1200.0,
+      1200.0
+    ],
+    [
+      "Punjab",
+      "Moga",
+      "Nihal Singh Wala APMC",
+      "Onion",
+      "17/12/2026",
+      3500.0,
+      3500.0,
+      3500.0
+    ],
+    [
+      "Andhra Pradesh",
+      "Alluri Sitharama Raju",
+      "Araku Valley APMC",
+      "Turmeric",
+      "17/12/2026",
+      13950.0,
+      13950.0,
+      13950.0
+    ],
+    [
+      "Bihar",
+      "Rohtas",
+      "Kochas (Balthari) APMC",
+      "Onion",
+      "17/12/2026",
+      4687.0,
+      4687.0,
+      4687.0
+    ],
+    [
+      "Telangana",
+      "Siddipet",
+      "Vantamamidi APMC",
+      "Green Chilli",
+      "17/12/2026",
+      2000.0,
+      2000.0,
+      2000.0
+    ],
+    [
+      "Andhra Pradesh",
+      "Visakhapatnam",
+      "Bhimunipatnam APMC",
+      "Ragi(Finger Millet)",
+      "17/12/2026",
+      6000.0,
+      6000.0,
+      6000.0
+    ],
+    [
+      "Andhra Pradesh",
+      "Ananthapuramu",
+      "Rapthadu APMC",
+      "Ground Nut Seed",
+      "17/12/2026",
+      13000.0,
+      14500.0,
+      14000.0
+    ],
+    [
+      "Punjab",
+      "Amritsar",
+      "Rayya APMC",
+      "Green Chilli",
+      "17/12/2026",
+      950.0,
+      950.0,
+      950.0
+    ],
+    [
+      "Punjab",
+      "Amritsar",
+      "Rayya APMC",
+      "Carrot",
+      "17/12/2026",
+      1625.0,
+      1625.0,
+      1625.0
+    ],
+    [
+      "Andhra Pradesh",
+      "Kakinada",
+      "Prattipadu APMC",
+      "Paddy(Common)",
+      "17/12/2026",
+      2441.0,
+      2470.0,
+      2461.0
+    ],
+    [
+      "Andhra Pradesh",
+      "Prakasam",
+      "Darsi APMC",
+      "Paddy(Fine/Superfine/Grade A)",
+      "17/12/2026",
+      3000.0,
+      3200.0,
+      3200.0
+    ],
+    [
+      "Punjab",
+      "Amritsar",
+      "Rayya APMC",
+      "Raddish",
+      "17/12/2026",
+      1958.0,
+      1958.0,
+      1958.0
+    ],
+    [
+      "Punjab",
+      "Amritsar",
+      "Rayya APMC",
+      "Potato",
+      "17/12/2026",
+      670.0,
+      670.0,
+      670.0
+    ],
+    [
+      "Punjab",
+      "Moga",
+      "Nihal Singh Wala APMC",
+      "Tomato",
+      "17/12/2026",
+      2000.0,
+      2000.0,
+      2000.0
+    ],
+    [
+      "Punjab",
+      "Moga",
+      "Nihal Singh Wala APMC",
+      "Raddish",
+      "17/12/2026",
+      800.0,
+      800.0,
+      800.0
+    ],
+    [
+      "Punjab",
+      "Moga",
+      "Nihal Singh Wala APMC",
+      "Potato",
+      "17/12/2026",
+      600.0,
+      600.0,
+      600.0
+    ],
+    [
+      "Punjab",
+      "Moga",
+      "Nihal Singh Wala APMC",
+      "Cucumbar(Kheera)",
+      "17/12/2026",
+      3000.0,
+      3000.0,
+      3000.0
+    ],
+    [
+      "Punjab",
+      "Moga",
+      "Nihal Singh Wala APMC",
+      "Carrot",
+      "17/12/2026",
+      2000.0,
+      2000.0,
+      2000.0
+    ],
+    [
+      "Punjab",
+      "Moga",
+      "Nihal Singh Wala APMC",
+      "Capsicum",
+      "17/12/2026",
+      3000.0,
+      3000.0,
+      3000.0
+    ],
+    [
+      "Andhra Pradesh",
+      "Kakinada",
+      "Peddapuram APMC",
+      "Paddy(Common)",
+      "17/12/2026",
+      2441.0,
+      2450.0,
+      2445.0
+    ],
+    [
+      "Odisha",
+      "Angul",
+      "Angul(Atthamallick) APMC",
+      "Cabbage",
+      "17/12/2026",
+      1500.0,
+      2200.0,
+      1800.0
+    ]
+  ]
+}
