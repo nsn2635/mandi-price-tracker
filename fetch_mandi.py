@@ -30,7 +30,7 @@ def fetch_records():
 
     records = []
     offset = 0
-    headers = {"User-Agent": "MandiPriceTracker/1.0"}
+    headers = {"User-Agent": "Mozilla/5.0"}
 
     for page in range(MAX_PAGES):
         params = {
